@@ -66,6 +66,12 @@
   section.ai h2{font-size:clamp(28px,4vw,38px);color:var(--ink);margin:0 0 12px;font-weight:800}
   section.ai > .wrap > p{max-width:36em;margin:0 0 40px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .twin{margin:28px 0 0}
+  .twin-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .twin-row img{width:100%;border-radius:10px;display:block}
+  .twin figcaption{font-size:13px;margin-top:10px;color:var(--muted,#667)}
+  @media (max-width:640px){.twin-row{grid-template-columns:1fr}}
+  section.ai h3.sub{font-size:22px;color:var(--ink);margin:48px 0 16px;font-weight:800}
   .card{background:var(--card);border-radius:14px;padding:24px 24px 22px}
   .card h3{margin:0 0 8px;font-size:18px;color:var(--ink);line-height:1.4}
   .card p{margin:0;font-size:15px}
@@ -254,6 +260,23 @@
       <div class="card"><span class="tag">도구</span><h3>AI 회의록 앱</h3><p>녹음을 받아쓰고 AI 셋이 서로 교차해 요약·사실 확인까지 하는 데스크톱 앱을 만들어 배포했습니다.</p></div>
       <div class="card"><span class="tag">도구</span><h3>AI 작업 보조 장치</h3><p>화면 하단 상태 띠, 물리 버튼 덱, 작업 칸반으로 AI가 지금 무엇을 하는지 보고 버튼 하나로 지시합니다.</p></div>
       <div class="card"><span class="tag">협업</span><h3>여러 AI가 함께 일하는 방</h3><p>서로 다른 AI 에이전트들이 한 대화방에서 업무판으로 일을 나누고 보고하는 체계를 운영합니다.</p></div>
+      <div class="card"><span class="tag">장비 S/W</span><h3>움직이는 설비 3D 목업</h3><p>설계 파일로 설비를 웹 3D로 그리고, 가짜 장비 프로그램이 받은 명령대로 스테이지·광학 헤드·이송 로봇이 움직이게 했습니다. 장비 없이 시퀀스를 돌리고, 고치기 전후 명령을 녹화해 맞대어 봅니다.</p></div>
+      <div class="card"><span class="tag">장비 S/W</span><h3>설비 안 공기 흐름 해석</h3><p>같은 3D 형상으로 기류를 계산해 화면에 입자로 흘리고, 설비 전체를 6 mm 칸으로 다시 계산했습니다. 바람 속도·배출 풍속이 외부 전문 업체 해석과 비슷하게 나오는 것을 확인했습니다(GPU 한 장, 약 40분).</p></div>
+    </div>
+
+    <figure class="twin">
+      <div class="twin-row">
+        <img src="img/twin-1.jpg" alt="설비 3D 목업과 공기 흐름 입자 화면 1" loading="lazy">
+        <img src="img/twin-2.jpg" alt="설비 3D 목업과 공기 흐름 입자 화면 2" loading="lazy">
+        <img src="img/twin-3.jpg" alt="설비 3D 목업과 공기 흐름 입자 화면 3" loading="lazy">
+      </div>
+      <figcaption>설비 3D 목업 위로 공기 흐름이 입자로 흐르는 실시간 화면 (보안상 흐리게 처리)</figcaption>
+    </figure>
+
+    <h3 class="sub">지금 시험 중인 것</h3>
+    <div class="grid">
+      <div class="card"><span class="tag">AI 자동화 · 시험 중</span><h3>요구사항부터 코드 등록까지 AI 개발 절차</h3><p>요구사항 → 계획서 → 사람 확인 → 코딩 → AI 자체 리뷰 → 사람 리뷰 → 등록으로 이어지는 절차를 만들고, 사람은 두 번만 판단합니다. 과거 시점으로 되돌린 저장소에서 실제 커밋과 AI 결과를 맞대어 합격률을 재고 있습니다.</p></div>
+      <div class="card"><span class="tag">로컬 LLM · 시험 중</span><h3>인터넷 없는 현장 PC의 로그 분석 AI</h3><p>외부망이 막힌 장비 PC에서 도는 로컬 LLM으로 설비 로그의 원인을 분석합니다. 판정은 규칙 스크립트가, 설명은 LLM이 맡는 구조로 바꿔 시험 8대에서 설명 정확도 99.5%, 한 대당 약 12분을 확인했습니다.</p></div>
     </div>
 
     <div class="split">
@@ -264,6 +287,8 @@
           <li>사내 규정·공지를 근거와 함께 찾는 검색 도구 활용</li>
           <li>요구사항 문서를 뽑아 대장으로 정리</li>
           <li>특허 아이디어 정리와 초안 작성</li>
+          <li>설비 3D 목업으로 장비 없이 S/W 시퀀스 검증</li>
+          <li>설비 내부 공기 흐름을 직접 해석해 업체 해석과 대조</li>
           <li>팀원들의 목업 검증·코드 점검·업무 자동화로 확산</li>
         </ul>
       </div>
