@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이현식 — 머신비전·광학 검사 장비 17년</title>
+<meta name="description" content="LED에서 반도체 계측까지, 광학계와 S/W를 함께 만들어 온 비전 엔지니어의 경력 기록">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16203a; --body:#3a4256; --mute:#7a8296; --line:#dfe3ec; --paper:#fbfcfe; --card:#f1f4f9;
+    /* 시대마다 파장이 짧아지는 빛: LED 적색 → 디스플레이 녹색 → 커버글라스 청색 → 반도체 DUV 보라 */
+    --w1:#d1495b; --w2:#2e9e6a; --w3:#2f6fde; --w4:#5b3fd1; --ai:#e09a2b;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--body);font-family:Pretendard,"Malgun Gothic",system-ui,sans-serif;font-size:17px;line-height:1.7;word-break:keep-all}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--w3);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* 머리 */
+  header{padding:96px 0 64px}
+  .spectrum{display:flex;height:6px;width:220px;border-radius:3px;overflow:hidden;margin-bottom:40px}
+  .spectrum i{flex:1}
+  h1{font-size:clamp(44px,7vw,72px);line-height:1.05;margin:0 0 20px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+  .lede{font-size:clamp(19px,2.4vw,23px);color:var(--ink);max-width:34em;margin:0 0 28px;line-height:1.55}
+  .role{color:var(--mute);margin:0}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+  .facts b{display:block;font-size:34px;color:var(--ink);font-weight:800;line-height:1.1}
+  .facts span{font-size:14px;color:var(--mute)}
+  nav.eras{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+  nav.eras a{text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;background:var(--card);color:var(--ink)}
+  nav.eras a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+
+  /* 시대 */
+  section.era{padding:72px 0;border-top:1px solid var(--line)}
+  .era-head{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:40px}
+  .era-head .years{font-size:15px;font-weight:700;color:var(--c)}
+  .era-head .nm{font-size:13px;color:var(--mute);margin-top:4px}
+  .era-head h2{font-size:clamp(28px,4vw,38px);line-height:1.2;color:var(--ink);margin:0 0 12px;font-weight:800}
+  .era-head p{margin:0;max-width:36em}
+
+  .items{list-style:none;margin:0;padding:0 0 0 240px;position:relative}
+  .items::before{content:"";position:absolute;left:207px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--c),transparent)}
+  .items li{position:relative;padding:0 0 30px 40px}
+  .items li::before{content:"";position:absolute;left:-39px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--c)}
+  .items li.key::before{background:var(--c)}
+  .items .when{position:absolute;left:-240px;width:190px;text-align:right;font-size:14px;color:var(--mute);top:2px;font-variant-numeric:tabular-nums}
+  .items h3{font-size:19px;color:var(--ink);margin:0 0 4px;font-weight:700;line-height:1.45}
+  .items p{margin:0;font-size:16px;max-width:38em}
+
+  /* 대표 사례 */
+  .feature{background:var(--card);border-radius:14px;padding:32px 36px;margin:8px 0 36px 240px}
+  .feature h3{margin:0 0 6px;font-size:22px;color:var(--ink)}
+  .feature .sub{color:var(--c);font-weight:700;font-size:14px;margin-bottom:16px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+  .steps div{background:#fff;border-radius:10px;padding:14px 16px;font-size:15px}
+  .steps b{display:block;color:var(--c);font-size:14px}
+  .feature ul{margin:12px 0 0;padding-left:20px}
+  .feature li{margin-bottom:4px}
+
+  /* AI */
+  section.ai{padding:80px 0 96px;border-top:1px solid var(--line)}
+  section.ai h2{font-size:clamp(28px,4vw,38px);color:var(--ink);margin:0 0 12px;font-weight:800}
+  section.ai > .wrap > p{max-width:36em;margin:0 0 40px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border-radius:14px;padding:24px 24px 22px}
+  .card h3{margin:0 0 8px;font-size:18px;color:var(--ink);line-height:1.4}
+  .card p{margin:0;font-size:15px}
+  .card .tag{font-size:13px;color:var(--ai);font-weight:700;margin-bottom:10px;display:block}
+  .split{display:grid;grid-template-columns:1fr;gap:48px;margin-top:56px}
+  .split h3{font-size:20px;color:var(--ink);margin:0 0 14px}
+  .split ul{margin:0;padding-left:20px}
+  .split li{margin-bottom:8px}
+
+  section.cases{padding:80px 0;border-top:1px solid var(--line)}
+  section.cases h2{font-size:clamp(28px,4vw,38px);color:var(--ink);margin:0 0 12px;font-weight:800}
+  section.cases > .wrap > p{max-width:36em;margin:0 0 36px;color:var(--mute)}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--card);display:block}
+  .gallery figcaption{padding-top:12px}
+  .gallery b{display:block;color:var(--ink);font-size:18px}
+  .gallery span{display:block;font-size:15px}
+  .gallery em{font-style:normal;font-size:13px;color:var(--mute)}
+  @media (max-width:820px){.gallery{grid-template-columns:1fr}}
+
+  footer{padding:56px 0 72px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+  footer p{margin:0 0 6px;max-width:40em}
+  footer .closing{color:var(--ink);font-size:22px;font-weight:700;margin-bottom:16px}
+
+  @media (max-width:820px){
+    header{padding:64px 0 40px}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .era-head{grid-template-columns:1fr;gap:8px}
+    .items{padding-left:22px}
+    .items::before{left:-2px}
+    .items li{padding-left:24px}
+    .items li::before{left:-9px}
+    .items .when{position:static;display:block;text-align:left;width:auto}
+    .feature{margin-left:0;padding:24px}
+    .steps{grid-template-columns:1fr 1fr}
+    .grid{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr;gap:32px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="spectrum" aria-hidden="true"><i style="background:var(--w1)"></i><i style="background:var(--ai)"></i><i style="background:var(--w2)"></i><i style="background:var(--w3)"></i><i style="background:var(--w4)"></i></div>
+    <h1>이현식</h1>
+    <p class="lede">LED에서 반도체 계측까지, 검사 장비의 광학계와 S/W를 함께 만들어 온 17년. 지금은 생성형 AI로 개발하는 방식 자체를 바꾸고 있습니다.</p>
+    <p class="role">머신비전·광학 검사 장비 개발 · 수석연구원 · 그룹장</p>
+    <div class="facts">
+      <div><b>17년</b><span>검사 장비 개발</span></div>
+      <div><b>6개</b><span>산업 분야</span></div>
+      <div><b>11년+</b><span>팀·그룹 총괄</span></div>
+      <div><b>266nm</b><span>지금 다루는 빛의 파장</span></div>
+    </div>
+    <nav class="eras" aria-label="시대별 바로가기">
+      <a href="#led" style="--c:var(--w1)">2009 LED·반도체 비전</a>
+      <a href="#display" style="--c:var(--w2)">2012 디스플레이</a>
+      <a href="#glass" style="--c:var(--w3)">2021 커버글라스·2차전지</a>
+      <a href="#semi" style="--c:var(--w4)">2025 반도체 계측</a>
+      <a href="#cases" style="--c:var(--mute)">대표 사례</a>
+      <a href="#ai" style="--c:var(--ai)">AI로 일하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="era" id="led" style="--c:var(--w1)">
+  <div class="wrap">
+    <div class="era-head">
+      <div><div class="years">2009 – 2012</div><div class="nm">가시광 · LED</div></div>
+      <div>
+        <h2>LED·반도체 비전 S/W</h2>
+        <p>검사 알고리즘을 처음부터 짜고, 스테레오 비전으로 높이를 재고, 알고리즘을 블록처럼 조립하는 도구까지 만들던 시기입니다.</p>
+      </div>
+    </div>
+    <ul class="items">
+      <li><span class="when">2009.3 – 2009.12</span><h3>LED 외관 검사 S/W·알고리즘 신규 개발</h3><p>LED 칩 외관 불량을 잡는 비전 S/W와 검사 알고리즘을 새로 개발했습니다.</p></li>
+      <li><span class="when">2009.12 – 2010.6</span><h3>Ball Height 검사기 — 스테레오 비전</h3><p>두 대의 카메라로 볼의 높이를 재는 스테레오 비전 광학계와 S/W를 함께 개발했습니다.</p></li>
+      <li class="key"><span class="when">2010.6 – 2011.1</span><h3>LED 외관 검사기 구조 개편 총괄</h3><p>흩어진 S/W 구조를 바꾸고 파라미터를 하나로 모으는 프로젝트를 처음으로 총괄했습니다.</p></li>
+      <li class="key"><span class="when">2011.1 – 2011.12</span><h3>Vision Builder</h3><p>LabVIEW처럼 블록을 선으로 이어 비전 알고리즘을 만드는 프로그램을 개발했습니다. 코드를 몰라도 검사 순서를 짤 수 있게 하는 도구였습니다.</p></li>
+      <li><span class="when">2012.1 – 2012.8</span><h3>CIS 검사기 Vision S/W</h3><p>이미지 센서(CIS) 검사기의 비전 S/W를 설계하고 개발했습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="era" id="display" style="--c:var(--w2)">
+  <div class="wrap">
+    <div class="era-head">
+      <div><div class="years">2012 – 2022</div><div class="nm">디스플레이 패널</div></div>
+      <div>
+        <h2>디스플레이 검사, 그리고 팀장이 되다</h2>
+        <p>3D 라인 스캔으로 시작해 LCD·OLED 검사기 비전팀을 여럿 맡았습니다. 2015년부터 팀을 이끌기 시작했고, 2018년에는 Deflectometry를 처음 장비에 적용했습니다.</p>
+      </div>
+    </div>
+    <ul class="items">
+      <li class="key"><span class="when">2012.8 – 2013.5</span><h3>LCD 3D AOI 정부 과제</h3><p>3D 라인 스캔 카메라 기반 비전 개발을 총괄했습니다.</p></li>
+      <li><span class="when">2013.5 – 2014.3</span><h3>OLED CELL 검사기 비전 총괄</h3></li>
+      <li><span class="when">2014.3 – 2015.1</span><h3>커버글라스 검사기·IDSS 개발 지원</h3><p>LCD 검사 프로그램과 광학계 개발을 지원했습니다.</p></li>
+      <li class="key"><span class="when">2015.1 – 2020.1</span><h3>디스플레이 IDSS 팀 총괄</h3><p>처음으로 팀 전체를 맡아 장비 개발부터 현장 대응까지 책임졌습니다.</p></li>
+      <li><span class="when">2016.9 – 2020.1</span><h3>LCD AOT 비전팀 총괄</h3></li>
+      <li><span class="when">2017.4 – 2022.1</span><h3>OLED CELL 외관 검사기 비전팀 총괄</h3></li>
+      <li><span class="when">2018.5 – 2018.9</span><h3>지문 센서 부착기 얼라인·검사 모듈 총괄</h3></li>
+      <li class="key"><span class="when">2018.9 – 2019.9</span><h3>Deflectometry 찍힘 검사기 총괄</h3><p>화면에 비친 줄무늬가 휘는 모양으로 표면의 미세한 찍힘을 잡는 Deflectometry 기술을 OLED 검사에 적용했습니다. 7년 뒤 반도체로 이어지는 경험입니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="era" id="glass" style="--c:var(--w3)">
+  <div class="wrap">
+    <div class="era-head">
+      <div><div class="years">2021 – 2026.1</div><div class="nm">유리 · 배터리</div></div>
+      <div>
+        <h2>커버글라스와 2차전지</h2>
+        <p>현미경 광학계로 유리의 미세 결함을 보고, 배터리 파우치와 전극까지 검사 대상을 넓혔습니다.</p>
+      </div>
+    </div>
+    <ul class="items">
+      <li class="key"><span class="when">2021.1 – 2026.1</span><h3>커버글라스 현미경 광학계·S/W 개발 총괄</h3></li>
+      <li><span class="when">2023.1 – 2026.1</span><h3>커버글라스 칩핑 검사기 광학계·S/W 총괄</h3><p>유리 가장자리의 깨짐(칩핑)을 잡는 검사기입니다.</p></li>
+      <li><span class="when">2023.1 – 2026.1</span><h3>배터리 파우치 검사기 비전 개발 총괄</h3></li>
+      <li class="key"><span class="when">2023.10 – 현재</span><h3>전극 코팅 검사기 비전 개발 총괄</h3><p>건식·습식 전극 검사기를 맡아 현장 검사 영역 확대, 고속 라인 병목 해결, 딥러닝 검사 양산 반영까지 이끌었습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="era" id="semi" style="--c:var(--w4)">
+  <div class="wrap">
+    <div class="era-head">
+      <div><div class="years">2025 – 현재</div><div class="nm">심자외선 266nm</div></div>
+      <div>
+        <h2>반도체 계측, 새 분야로</h2>
+        <p>그룹장으로 디스플레이·2차전지 팀을 운영하면서, 반도체 간섭 계측과 동축 Deflectometry라는 새 분야를 익혀 직접 설계·개발했습니다.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <h3>동축 Deflectometry로 반도체 다이 찍힘 검사</h3>
+      <div class="sub">고객 요청 → 한 달 만에 광학계 설계·제작 → TS본부 전달</div>
+      <p>해외 반도체 고객의 다이 찍힘 검출 요청에 Deflectometry 광학계를 제안하고, 한 달 만에 설계·제작해 TS본부에 넘겼습니다. 이후 TS본부에서 장비 검수와 현장 평가를 거쳐 상용화됐습니다.</p>
+      <div class="steps">
+        <div><b>요청</b>반도체 다이의 미세 찍힘 검출</div>
+        <div><b>1개월</b>동축 광학계 설계·제작</div>
+        <div><b>전달</b>TS본부에 넘김</div>
+        <div><b>상용화</b>그해 본부 성과 1번</div>
+      </div>
+      <ul>
+        <li>조명과 카메라를 한 축에 둔 동축 구조로 광학계를 절반 크기로 줄이고, 원근 왜곡과 단차 그림자를 없앴습니다.</li>
+        <li>기존 광학계로 못 잡던 연마 자국 있는 다이의 크랙까지 잡혔습니다.</li>
+      </ul>
+    </div>
+
+
+    <ul class="items">
+      <li class="key"><span class="when">2026</span><h3>네 갈래를 동시에</h3><p>디스플레이 팀, 2차전지 팀, 동축 Deflectometry, DUV 간섭 계측을 한 해에 함께 끌고 갔습니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="wrap">
+    <h2>대표 개발 사례</h2>
+    <p>직접 만들거나 총괄한 장비와 프로그램입니다. 고객사 정보가 담긴 화면이라 흐리게 처리했습니다.</p>
+    <div class="gallery">
+      <figure><img src="img/vision-builder.jpg" alt="Vision Builder 화면 (흐림 처리)" loading="lazy"><figcaption><b>Vision Builder</b><span>블록을 선으로 이어 검사 알고리즘을 만드는 그래픽 편집기</span><em>2011</em></figcaption></figure>
+      <figure><img src="img/idss.jpg" alt="IDSS 화면 (흐림 처리)" loading="lazy"><figcaption><b>IDSS</b><span>AOI·리페어 장비와 영상처리를 묶은 디스플레이 검사 시스템</span><em>2015 – 2020</em></figcaption></figure>
+      <figure><img src="img/idss-manager.jpg" alt="IDSS 관리 프로그램 화면 (흐림 처리)" loading="lazy"><figcaption><b>IDSS 관리 프로그램</b><span>장비별 레시피와 검사 결과를 한 화면에서 관리</span><em>2015 – 2020</em></figcaption></figure>
+      <figure><img src="img/oled.jpg" alt="OLED 검사기 화면 (흐림 처리)" loading="lazy"><figcaption><b>OLED 검사기</b><span>여러 비전 모듈로 구성한 OLED 셀 외관 검사기</span><em>2017 – 2022</em></figcaption></figure>
+      <figure><img src="img/deflectometry-dl.jpg" alt="Deflectometry + 딥러닝 검사 화면 (흐림 처리)" loading="lazy"><figcaption><b>Deflectometry + 딥러닝 검사</b><span>줄무늬 반사 영상으로 찍힘을 찾고 딥러닝으로 판정</span><em>2018 – 2019</em></figcaption></figure>
+      <figure><img src="img/utg.jpg" alt="UTG 검사기 화면 (흐림 처리)" loading="lazy"><figcaption><b>UTG 검사기</b><span>초박형 유리 검사 장비의 S/W와 검사 화면</span><em>2021 –</em></figcaption></figure>
+      <figure><img src="img/module-2d.jpg" alt="3.75X – 7.5X 2D 검사 모듈 화면 (흐림 처리)" loading="lazy"><figcaption><b>3.75X – 7.5X 2D 검사 모듈</b><span>고배율 2D 검사 광학 모듈과 제어 S/W</span><em>2021 –</em></figcaption></figure>
+      <figure><img src="img/nano-wafer.jpg" alt="나노 웨이퍼 높이 검사 화면 (흐림 처리)" loading="lazy"><figcaption><b>나노 웨이퍼 높이 검사</b><span>웨이퍼 높이 지도와 통계를 보여 주는 측정 S/W</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ai" id="ai" style="--c:var(--ai)">
+  <div class="wrap">
+    <h2>AI로 일하는 방식을 바꾸다</h2>
+    <p>2025년부터 Claude·GPT·Gemini를 개발 도구로 들여왔습니다. 먼저 직접 해 보고, 어디까지 되고 어디서 막히는지 기록해 팀과 나눕니다.</p>
+
+    <div class="grid">
+      <div class="card"><span class="tag">장비 개발</span><h3>AI로 장비 S/W 만들기</h3><p>모터 서버를 AI와 함께 직접 개발하고, 걸린 시간과 한계를 문서로 남겨 그룹에 공유했습니다.</p></div>
+      <div class="card"><span class="tag">데이터</span><h3>측정 데이터 분석</h3><p>측정 결과 정리와 보고서 작성을 AI가 처리하는 방식을 실제 프로젝트에서 운영했습니다.</p></div>
+      <div class="card"><span class="tag">팀 운영</span><h3>팀 기록 자동 점검</h3><p>팀원별 업무 기록을 대조해 빠진 일을 알려 주는 주간 리포트를 자동으로 보냅니다.</p></div>
+      <div class="card"><span class="tag">도구</span><h3>AI 회의록 앱</h3><p>녹음을 받아쓰고 AI 셋이 서로 교차해 요약·사실 확인까지 하는 데스크톱 앱을 만들어 배포했습니다.</p></div>
+      <div class="card"><span class="tag">도구</span><h3>AI 작업 보조 장치</h3><p>화면 하단 상태 띠, 물리 버튼 덱, 작업 칸반으로 AI가 지금 무엇을 하는지 보고 버튼 하나로 지시합니다.</p></div>
+      <div class="card"><span class="tag">협업</span><h3>여러 AI가 함께 일하는 방</h3><p>서로 다른 AI 에이전트들이 한 대화방에서 업무판으로 일을 나누고 보고하는 체계를 운영합니다.</p></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>업무에 쓴 곳</h3>
+        <ul>
+          <li>회의록·요구사항을 대조해 고객 요구 대비 빠진 항목 점검</li>
+          <li>사내 규정·공지를 근거와 함께 찾는 검색 도구 활용</li>
+          <li>요구사항 문서를 뽑아 대장으로 정리</li>
+          <li>특허 아이디어 정리와 초안 작성</li>
+          <li>팀원들의 목업 검증·코드 점검·업무 자동화로 확산</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="closing">새 기술을 먼저 해 보고, 한계까지 기록해 팀과 나눕니다.</p>
+    <p>광학계와 S/W를 함께 다루는 비전 엔지니어입니다. 고객사 이름과 측정 수치 등 회사 기밀은 이 페이지에 싣지 않았습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
